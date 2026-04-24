@@ -1,28 +1,20 @@
 import 'package:flutter/material.dart';
 
 class PikaColors {
-  // Primary Palette
+  // Minimalist Palette
   static const Color primary = Color(0xFF0A3D2E); // Deep Forest Green
-  static const Color secondary = Color(0xFFF9E8D0); // Sand/Gold
-  static const Color accent = Color(0xFF1B4D3E); // Lighter Forest
+  static const Color secondary = Color(0xFFE8DCCA); // Muted Sand
   
-  // Backgrounds
-  static const Color lightOrange = Color(0xFFFCF6E7); // Warm Cream / Light Orange
-  static const Color white = Colors.white;
+  // Clean Backgrounds
+  static const Color lightOrange = Color(0xFFFAF7F2); // Ultra-Light Warm Cream
+  static const Color surface = Colors.white;
+  static const Color outline = Color(0xFFE8E8E8); // Subtle separation
   
-  // Text Colors
-  static const Color textMain = Color(0xFF0A3D2E); // Consistent with primary
-  static const Color textDim = Color(0x990A3D2E);
+  // High-Contrast Text
+  static const Color textMain = Color(0xFF0A3D2E);
+  static const Color textDim = Color(0xFF6E807A); // Desaturated Green-Grey
   
-  // Status Colors
-  static const Color danger = Color(0xFFB33A3A);
-  static const Color warning = Color(0xFFE6A23C);
-  static const Color safe = Color(0xFF0A3D2E);
-  
-  // Gradients
-  static const LinearGradient premiumGradient = LinearGradient(
-    colors: [primary, accent],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
+  // Functional Colors
+  static const Color danger = Color(0xFF0A3D2E); // Using primary for danger in minimalist mode (bold text)
+  static const Color accent = Color(0xFFD4AF37); // Subtle Gold for specialized nodes
 }

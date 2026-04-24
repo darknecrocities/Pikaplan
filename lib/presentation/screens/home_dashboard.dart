@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../theme/pika_colors.dart';
 import '../../providers/trip_provider.dart';
+import '../../providers/user_provider.dart';
 import '../widgets/glass_card.dart';
 import 'trip_planner_screen.dart';
 import 'analytics_screen.dart';
@@ -54,12 +55,31 @@ class HomeDashboard extends ConsumerWidget {
         centerTitle: true,
       ),
       actions: [
-        Padding(
-          padding: const EdgeInsets.only(right: 20.0),
-          child: CircleAvatar(
-            backgroundColor: PikaColors.primary.withOpacity(0.05),
-            child: const Icon(Icons.person_outline, color: PikaColors.primary),
-          ),
+        Consumer(
+          builder: (context, ref, _) {
+            final user = ref.watch(userProvider);
+            return Row(
+              children: [
+                if (user.isPro) 
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(color: Colors.amber, borderRadius: BorderRadius.circular(8)),
+                    child: const Text("PRO", style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold)),
+                  ),
+                const SizedBox(width: 10),
+                Padding(
+                  padding: const EdgeInsets.only(right: 20.0),
+                  child: GestureDetector(
+                    onTap: () => ref.read(userProvider.notifier).togglePro(),
+                    child: CircleAvatar(
+                      backgroundColor: PikaColors.primary.withOpacity(0.05),
+                      child: const Icon(Icons.person_outline, color: PikaColors.primary),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
         ),
       ],
     );

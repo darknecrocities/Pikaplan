@@ -18,7 +18,7 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   void _navigateToNext() async {
-    await Future.delayed(const Duration(seconds: 3));
+    await Future.delayed(const Duration(seconds: 2));
     if (!mounted) return;
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(builder: (_) => const OnboardingScreen()),
@@ -28,54 +28,41 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: PikaColors.lightOrange, // Requested Light Orange Background
+      backgroundColor: PikaColors.lightOrange,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Floating Brand Icon
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: PikaColors.primary.withOpacity(0.05),
-                shape: BoxShape.circle,
-              ),
-              child: Image.asset(
-                'assets/images/logo/pika_app_logo_noBG.png',
-                width: 120,
-                height: 120,
-                fit: BoxFit.contain,
-              ),
-            )
-            .animate(onPlay: (controller) => controller.repeat(reverse: true))
-            .moveY(begin: -10, end: 10, duration: 2.seconds, curve: Curves.easeInOut)
-            .scale(begin: const Offset(1, 1), end: const Offset(1.05, 1.05)),
-
-            const SizedBox(height: 30),
-
-            // Strategic Name
-            const Text(
-              'PIKAPLAN AI',
+            // Minimalist Brand Identity
+            Text(
+              'PIKAPLAN',
               style: TextStyle(
-                fontSize: 28,
+                fontSize: 32,
                 fontWeight: FontWeight.w900,
                 color: PikaColors.primary,
-                letterSpacing: 4,
+                letterSpacing: 8,
               ),
-            ).animate().fadeIn(duration: 800.ms).slideY(begin: 0.2, end: 0),
+            ).animate().fadeIn(duration: 600.ms).tracking(begin: 20, end: 8),
 
             const SizedBox(height: 10),
+            
+            Container(
+              width: 40,
+              height: 2,
+              color: PikaColors.primary,
+            ).animate().fadeIn(delay: 400.ms).scaleX(begin: 0, end: 1),
 
-            // Intelligence Tagline
+            const SizedBox(height: 20),
+
             Text(
-              'OFFLINE BRAIN • TRAVEL BATTLE READY',
+              'OFFLINE INTELLIGENCE',
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 10,
                 fontWeight: FontWeight.bold,
-                color: PikaColors.primary.withOpacity(0.4),
+                color: PikaColors.textDim,
                 letterSpacing: 2,
               ),
-            ).animate().fadeIn(delay: 500.ms),
+            ).animate().fadeIn(delay: 800.ms),
           ],
         ),
       ),

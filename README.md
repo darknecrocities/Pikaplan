@@ -1,55 +1,70 @@
 # 🐾 PikaPlan AI
-### Offline Travel Budget + Cost-of-Living Intelligence System
+### Minimalist Offline Travel Budget + Cost-of-Living Intelligence System
 
-**PikaPlan AI** is a production-grade, offline-first travel financial advisor. Built during a high-stakes intelligence sprint, it combines global cost-of-living data with localized LLM reasoning to help travelers survive economically in any city on Earth.
+[![Flutter](https://img.shields.io/badge/Flutter-v3.19+-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![AI](https://img.shields.io/badge/AI-Local%20LLM-0A3D2E?logo=deepmind&logoColor=white)](#-local-ai-setup-native-only)
+[![Database](https://img.shields.io/badge/DB-SQLite-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org)
+[![SaaS](https://img.shields.io/badge/SaaS-Ready-D4AF37)](#-saas-expansion-roadmap-active-development)
 
----
-
-## 🌟 Core Modules (The 10 Strategic Pillars)
-
-1.  **Smart Trip Planner**: Multi-variable mission designer with real-time Survival Score calculation.
-2.  **Budget Simulator**: "What-if" engine for testing financial buffers and trip durations.
-3.  **Price Intelligence Engine**: Searchable global database covering 55+ cost-of-living indices (x1 to x55).
-4.  **Expense Tracker**: Persistent, offline SQLite-backed capital logging system.
-5.  **Pika AI Advisor**: Staff-level reasoning engine powered by local GGUF models (TinyLlama/Phi-2).
-6.  **Analytics Dashboard**: High-fidelity visualization of burn rates and market density.
-7.  **Economic Risk Reports**: Automated generation of tactical financial assessment for specific target geographies.
-8.  **Adaptive Theme Engine**: Hyper-premium "Deep Forest Green" and "Warm Cream" two-tone design system.
-9.  **Hyper-Speed Search**: Instant 5-limit city search powered by optimized SQLite indexing.
-10. **Offline Reasoning Protocol**: A 4-step cognitive process (Analyze -> Calculate -> Identify -> Strategize).
+**PikaPlan AI** is a high-fidelity, minimalist travel financial architect. It digitizes global cost-of-living intelligence into a sleek, offline-first ecosystem designed for the modern explorer.
 
 ---
 
-## 🛠 Tech Stack
+## 🏛 System Architecture
 
-- **Framework**: Flutter (Mobile-First, Web-Preview Capable)
-- **State Management**: Riverpod (StateNotifier Systems)
-- **Database**: SQLite (Offline-First persistence)
-- **AI Engine**: `llama_cpp_dart` (Native FFI) / Strategic Generative Mock (Web)
-- **Data Layers**: Kaggle Cost-of-Living Datasets (Cleaned & Indexed)
-- **Aesthetics**: Glassmorphism, Fluid Animations, Outfit Typography
+The following diagram illustrates the **Direct-to-Device Intelligence** flow that powers Pika’s offline reasoning:
 
----
-
-## 📦 Local AI Setup (Native Only)
-
-To activate the Local Intelligence engine:
-1.  Download a `.gguf` model (e.g., `tinyllama-1.1b-chat.Q4_K_M.gguf`).
-2.  On Android/iOS, place the file in the app's `Documents/models/` directory.
-3.  Pika will automatically detect the file and shift from "Fallback Mode" to "Strategic reasoning Mode."
-
----
-
-## 🚀 Getting Started
-
-```bash
-# Preview the Premium UI on Chrome
-flutter run -d chrome
-
-# Run Full Intelligence Suite on Device
-flutter run
+```mermaid
+graph TD
+    A[Kaggle CSV Data] -->|Offline Ingestion| B(SQLite Local Brain)
+    C[User Input] -->|Scenario Injection| D{Pika Intelligence Layer}
+    B -->|Context Retrieval| D
+    E[Local LLM - GGUF] -->|Deterministic Reasoning| D
+    D -->|Strategic Plan| F[Minimalist UI Dashboard]
+    F -->|Capital Logging| B
 ```
 
 ---
 
-*Designed for the modern explorer. Mission Ready.* 🐾
+## 💎 Design Philosophy: Modern Minimalism
+
+- **Whitespace as Intelligence**: We use negative space to prioritize critical financial data nodes.
+- **Two-Tone Precision**: A strict relationship between **Forest Green** (Action/Data) and **Sand Cream** (Navigation/Background).
+- **Surface Simplicity**: Outlined Bauhaus-inspired cards replace complex glassmorphism for maximum readability under any lighting.
+
+---
+
+## 📊 Feature Intelligence Matrix
+
+| Feature | Strategic Purpose | Tier |
+| :--- | :--- | :--- |
+| **Mission Designer** | Geographic budget mapping | **Standard** |
+| **Tactical Scanner** | Hyper-local price index lookup | **Standard** |
+| **Pika AI Advisor** | LLM-driven financial reasoning | **Standard** |
+| **Capital Tracker** | SQLite persistent expense logging | **Standard** |
+| **Market Alerts** | Real-time global inflation tracking | **Pro** |
+| **Predictive Runway** | ML-based survival forecasting | **Pro** |
+| **Multi-Node Sync** | Collaborative budget management | **Pro** |
+
+---
+
+## 🛠 Strategic Intelligence Walkthrough
+
+> [!IMPORTANT]
+> **Pika Intelligence Protocol**: All reasoning is performed 100% on-device. No data ever leaves your hardware.
+
+1.  **Define Target**: Launch the **Mission Designer** to select your target geography. Pika instantly maps the CSV indices to your budget constraints.
+2.  **Run Simulation**: Use the **Budget Simulator** to identify your "Break-even" point.
+3.  **Consult the Architect**: Open the **Pika AI Advisor**. Ask dynamic questions like *"What is my tactical advantage in Tokyo?"*.
+
+---
+
+## 🗺️ SaaS Expansion Roadmap
+
+- **API Intelligence Gateway**: Real-time currency exchange rate integration.
+- **Custom Dataset Ingestion**: Allow users to upload their own CSVs for hyper-local tracking.
+- **Delta Sync**: Real-time synchronization across devices (Supabase/Firebase).
+
+---
+
+*Designed for the modern explorer. Built for the SaaS era. Mission Ready.* 🐾
