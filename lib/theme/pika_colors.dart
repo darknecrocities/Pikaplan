@@ -15,6 +15,7 @@ class PikaColors {
   static const Color textDim = Color(0xFF6E807A); // Desaturated Green-Grey
   
   // Functional Colors
-  static const Color danger = Color(0xFF0A3D2E); // Using primary for danger in minimalist mode (bold text)
+  static const Color danger = Color(0xFFB33A3A); // Restored specific danger red
+  static const Color warning = Color(0xFFE6A23C); // Restored critical warning orange
   static const Color accent = Color(0xFFD4AF37); // Subtle Gold for specialized nodes
 }

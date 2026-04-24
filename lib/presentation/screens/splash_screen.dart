@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../theme/pika_colors.dart';
+import '../../data/data_ingestion_service.dart';
 import 'onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -18,6 +19,8 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   void _navigateToNext() async {
+    // Ignite Offline Database
+    await DataIngestionService.ingestDatasets();
     await Future.delayed(const Duration(seconds: 2));
     if (!mounted) return;
     Navigator.of(context).pushReplacement(
@@ -42,7 +45,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 color: PikaColors.primary,
                 letterSpacing: 8,
               ),
-            ).animate().fadeIn(duration: 600.ms).tracking(begin: 20, end: 8),
+            ).animate().fadeIn(duration: 600.ms).scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1)),
 
             const SizedBox(height: 10),
             

@@ -4,6 +4,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../../theme/pika_colors.dart';
 import '../../providers/trip_provider.dart';
 import '../../ai/local_llm_service.dart';
+import '../../ai/rag_service.dart';
 import '../../data/city_repository.dart';
 import '../widgets/glass_card.dart';
 
@@ -66,20 +67,24 @@ class _PikaAssistantScreenState extends ConsumerState<PikaAssistantScreen> {
     _inputController.clear();
 
     final trip = ref.read(tripProvider);
-    String? contextData;
-
-    if (userMsg.toLowerCase().contains('how much') || 
-        userMsg.toLowerCase().contains('price') || 
-        userMsg.toLowerCase().contains('who are you') || 
-        userMsg.toLowerCase().contains('your purpose')) {
-      final targetCity = trip.city;
-      contextData = userMsg; // Pass raw message to LLM for identity handling
-      if (targetCity != null && (userMsg.contains('how much') || userMsg.contains('price'))) {
-        contextData = "Prices in ${targetCity.city}: Milk: \$${targetCity.prices['x9']}, Meal: \$${targetCity.prices['x1']}, Rent: \$${targetCity.prices['x48']}";
+    final ragService = RAGService();
+    final cityRepo = CityRepository();
+    
+    // Strategic Auto-Detection: Try to find city in message
+    if (userMsg.length > 3) {
+      final detectedCities = await cityRepo.searchCities(userMsg);
+      if (detectedCities.isNotEmpty && trip.city == null) {
+        ref.read(tripProvider.notifier).updateCity(detectedCities.first);
+        _addMessage('assistant', 'Tactical Insight: Target geography identified as ${detectedCities.first.city}. Data scan active. 🐾');
       }
     }
 
     setState(() => _isLoading = true);
+    
+    // 1. RAG Step: Retrieve context from local CSV/SQLite
+    final contextData = await ragService.retrieveContext(userMsg, trip.city);
+
+    // 2. Generation Step: Reason with Llama 3.2
     final response = await _llmService.generateReasoning(
       country: trip.city?.country ?? 'Unknown',
       budget: trip.budget,

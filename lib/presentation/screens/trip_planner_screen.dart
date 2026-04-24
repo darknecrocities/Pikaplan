@@ -78,10 +78,15 @@ class _TripPlannerScreenState extends ConsumerState<TripPlannerScreen> {
     return GlassCard(
       padding: EdgeInsets.zero,
       child: Autocomplete<CityCost>(
-        displayStringForOption: (city) => "${city.city}, ${city.country}",
+        displayStringForOption: (city) => "${city.city ?? 'Unknown'}, ${city.country ?? 'Unknown'}",
         optionsBuilder: (textEditingValue) async {
-          if (textEditingValue.text.length < 2) return [];
-          return await _cityRepo.searchCities(textEditingValue.text);
+          if (textEditingValue.text.trim().length < 2) return [];
+          try {
+            final results = await _cityRepo.searchCities(textEditingValue.text.trim());
+            return results;
+          } catch (e) {
+            return [];
+          }
         },
         onSelected: (city) => ref.read(tripProvider.notifier).updateCity(city),
         fieldViewBuilder: (context, controller, focusNode, onFieldSubmitted) {
